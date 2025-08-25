@@ -1,0 +1,47 @@
+﻿@model IEnumerable<WebApplication3.Models.Task>
+
+@{
+    ViewBag.Title = "To-Do List";
+}
+
+<h2>To-Do List</h2>
+
+<p>
+    @Html.ActionLink("Add New Task", "Contact")
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Description</td>
+                <td>@item.DueDate</td>
+                <td>@item.IsCompleted</td>
+                <td>
+                    @if (item.IsCompleted == "NO")
+                    {
+                        using (Html.BeginForm("Complete", "Home", new { id = item.Id }, FormMethod.Post))
+                        {
+                            <button type="submit" class="btn btn-success btn-sm">Complete</button>
+                        }
+                    }
+
+                    @using (Html.BeginForm("Delete", "Home", new { id = item.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="submit" value="Delete" class="btn btn-danger btn-sm" />
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
